@@ -37,7 +37,8 @@ export const seedDatabaseCore = async ({ silent = false } = {}) => {
     Favourite.deleteMany({}),
     BuyerRequirement.deleteMany({}),
     AnalyticsEvent.deleteMany({}),
-    SearchEvent.deleteMany({})
+    SearchEvent.deleteMany({}),
+    Review.deleteMany({})
   ]);
 
   log('[Seed] Seeding 6 primary craft & local categories...');
