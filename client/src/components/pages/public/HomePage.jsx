@@ -429,6 +429,93 @@ const HomePage = () => {
         </div>
       </section>
 
+      {/* Slide 5: Impact and Benefits Across Multiple Dimensions */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="bg-white rounded-3xl p-8 sm:p-12 border border-slate-200/90 shadow-sm space-y-8">
+          <div className="text-center max-w-3xl mx-auto space-y-2">
+            <span className="text-xs font-black uppercase tracking-wider text-brand-600 bg-brand-50 px-3 py-1 rounded-full border border-brand-200">
+              Startup Vision & Multi-Dimensional Impact
+            </span>
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+              Empowering Local Businesses. Enriching Communities. Strengthening Economy.
+            </h2>
+            <p className="text-xs sm:text-sm text-slate-500 max-w-xl mx-auto">
+              SwaShop bridges the gap between traditional regional creators and digital buyers across 5 transformative dimensions.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+            {/* 1. Social Impact */}
+            <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-amber-300 transition space-y-2">
+              <span className="text-[10px] font-black uppercase tracking-wider text-amber-700 bg-amber-100/80 px-2 py-0.5 rounded">
+                Social Impact
+              </span>
+              <h3 className="font-bold text-slate-900 text-sm">Preserve Heritage Crafts</h3>
+              <p className="text-xs text-slate-600 leading-relaxed">
+                Empowers local sellers, preserves generational Indian arts, and strengthens rural community livelihoods.
+              </p>
+            </div>
+
+            {/* 2. Economic Impact */}
+            <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-emerald-300 transition space-y-2">
+              <span className="text-[10px] font-black uppercase tracking-wider text-emerald-700 bg-emerald-100/80 px-2 py-0.5 rounded">
+                Economic Impact
+              </span>
+              <h3 className="font-bold text-slate-900 text-sm">Boost Sales & Footfall</h3>
+              <p className="text-xs text-slate-600 leading-relaxed">
+                Increases visibility, drives direct physical counter footfall, and opens access to high-value B2B bulk buyers.
+              </p>
+            </div>
+
+            {/* 3. Environmental Impact */}
+            <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-blue-300 transition space-y-2">
+              <span className="text-[10px] font-black uppercase tracking-wider text-blue-700 bg-blue-100/80 px-2 py-0.5 rounded">
+                Environmental Impact
+              </span>
+              <h3 className="font-bold text-slate-900 text-sm">Cut Transport Emissions</h3>
+              <p className="text-xs text-slate-600 leading-relaxed">
+                Promotes hyperlocal sourcing, drastically reduces cross-country shipping freight, and supports sustainable makers.
+              </p>
+            </div>
+
+            {/* 4. Digital Impact */}
+            <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-purple-300 transition space-y-2">
+              <span className="text-[10px] font-black uppercase tracking-wider text-purple-700 bg-purple-100/80 px-2 py-0.5 rounded">
+                Digital Impact
+              </span>
+              <h3 className="font-bold text-slate-900 text-sm">Voice-First Inclusivity</h3>
+              <p className="text-xs text-slate-600 leading-relaxed">
+                Bridges the digital literacy divide with multilingual voice input, AI image cleaning, and automated cataloging.
+              </p>
+            </div>
+
+            {/* 5. Market Impact */}
+            <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-rose-300 transition space-y-2">
+              <span className="text-[10px] font-black uppercase tracking-wider text-rose-700 bg-rose-100/80 px-2 py-0.5 rounded">
+                Market Impact
+              </span>
+              <h3 className="font-bold text-slate-900 text-sm">Maker-to-Market Link</h3>
+              <p className="text-xs text-slate-600 leading-relaxed">
+                Eliminates predatory middleman layers and links local shops and artisans to wider regional and B2B buyers.
+              </p>
+            </div>
+          </div>
+
+          {/* National Banner */}
+          <div className="py-4 px-6 rounded-2xl bg-gradient-to-r from-slate-900 via-brand-950 to-slate-900 text-white flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
+            <div className="flex items-center gap-3">
+              <span className="w-3 h-3 rounded-full bg-brand-500 animate-pulse" />
+              <span className="text-xs sm:text-sm font-black tracking-widest uppercase text-amber-300">
+                STRONGER LOCAL BUSINESSES | STRONGER INDIA
+              </span>
+            </div>
+            <span className="text-xs text-slate-300 font-medium">
+              SwaShop Platform • Founder: Sanjeev Chaurasia
+            </span>
+          </div>
+        </div>
+      </section>
+
       {/* Location Modal */}
       <LocationModal
         isOpen={isLocationModalOpen}

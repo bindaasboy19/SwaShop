@@ -13,10 +13,13 @@ const Footer = () => {
             <Link to="/" className="inline-block">
               <img src={logoImg} alt="SwaShop" className="h-12 w-auto brightness-0 invert" />
             </Link>
-            <p className="text-sm text-slate-400 max-w-sm leading-relaxed">
-              AI-ready smart market linkage platform empowering local artisans, shopkeepers, MSMEs, and micro-entrepreneurs to digitize their unique products and connect with nearby customers and reseller networks.
+            <p className="text-xs font-bold uppercase tracking-widest text-amber-400">
+              Digitize. Discover. Connect. Grow.
             </p>
-            <div className="flex items-center gap-4 text-xs text-slate-400 pt-2">
+            <p className="text-sm text-slate-400 max-w-sm leading-relaxed">
+              AI-powered smart market linkage platform empowering local artisans, kirana shops, and MSMEs to digitize their crafts with voice and connect with nearby buyers and B2B wholesale markets.
+            </p>
+            <div className="flex items-center gap-4 text-xs text-slate-400 pt-1">
               <span className="flex items-center gap-1">
                 <ShieldCheck className="w-4 h-4 text-emerald-400" />
                 Verified Local Sellers
@@ -25,6 +28,9 @@ const Footer = () => {
                 <MapPin className="w-4 h-4 text-amber-400" />
                 Hyperlocal Discovery
               </span>
+            </div>
+            <div className="text-[11px] text-slate-500 pt-1">
+              Founder: <strong className="text-slate-300">Sanjeev Chaurasia</strong> • CipherCore
             </div>
           </div>
 
@@ -75,13 +81,13 @@ const Footer = () => {
 
         {/* Bottom Bar */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
-          <p>© {new Date().getFullYear()} SwaShop. Empowering Local Shops, Artisans & Nearby Discovery.</p>
-          <div className="flex items-center gap-6">
-            <span>Customer Discovery</span>
-            <span>•</span>
-            <span>Artisan Empowerment</span>
-            <span>•</span>
-            <span>Local Commerce Linkage</span>
+          <p>© {new Date().getFullYear()} SwaShop. Founder: Sanjeev Chaurasia • All Rights Reserved.</p>
+          <div className="flex items-center gap-4 text-xs">
+            <span className="text-amber-400 font-bold uppercase tracking-wider">
+              Stronger Local Businesses | Stronger India
+            </span>
+            <span className="hidden md:inline">•</span>
+            <span className="hidden md:inline">Digitize • Discover • Connect • Grow</span>
           </div>
         </div>
       </div>

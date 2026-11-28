@@ -2034,6 +2034,94 @@ export const seedDatabaseCore = async ({ silent = false } = {}) => {
     responseMessage: 'Namaste Priya ji! Yes, we have seasoned stock ready and can ship within 4 business days.'
   });
 
+  log('[Seed] Seeding verified product reviews & ratings...');
+  const sampleReviews = [
+    {
+      product: bambooBasket,
+      seller: sellerB,
+      rating: 5,
+      comment: 'Top notch bamboo weaving! Extremely sturdy and gave our corporate gift hampers a super premium look.',
+      verified: true
+    },
+    {
+      product: bambooBasket,
+      seller: sellerB,
+      rating: 4,
+      comment: 'Finishing is clean and splinter-free. Very happy with the bulk quality.',
+      verified: true
+    },
+    {
+      product: silkStole,
+      seller: sellerE,
+      rating: 5,
+      comment: 'Breathtaking pure Varanasi silk! The gold zari work is royal and light to carry.',
+      verified: true
+    },
+    {
+      product: matka,
+      seller: sellerC,
+      rating: 5,
+      comment: 'The natural cooling of this clay pot is fantastic. Water tastes fresh and sweet.',
+      verified: true
+    },
+    {
+      product: bluePotteryMug,
+      seller: sellerG,
+      rating: 5,
+      comment: 'Authentic Jaipur blue pottery craftsmanship! Vibrant turquoise glaze and feels solid in hand.',
+      verified: true
+    },
+    {
+      product: wildHoney,
+      seller: sellerD,
+      rating: 5,
+      comment: 'Pure unprocessed raw honey with distinct wild floral aroma. Real crystallizing honey.',
+      verified: true
+    },
+    {
+      product: brassDiya,
+      seller: sellerA,
+      rating: 5,
+      comment: 'Heavy solid brass with gorgeous peacock carving. Lit throughout Diwali without any issue.',
+      verified: true
+    },
+    {
+      product: dhokraNecklace,
+      seller: sellerI,
+      rating: 5,
+      comment: 'True 4000-year-old tribal heritage craft. Received so many compliments on this choker!',
+      verified: true
+    }
+  ];
+
+  for (const rev of sampleReviews) {
+    await Review.create({
+      reviewerId: customerUser._id,
+      sellerId: rev.seller._id,
+      productId: rev.product._id,
+      rating: rev.rating,
+      comment: rev.comment,
+      verifiedPurchase: rev.verified,
+      status: 'PUBLISHED'
+    });
+  }
+
+  // Set verified baseline ratings across all products for hackathon demonstration
+  await Product.updateMany(
+    {},
+    {
+      $set: {
+        'ratings.average': 4.8,
+        'ratings.count': 16
+      }
+    }
+  );
+  await Product.findByIdAndUpdate(bambooBasket._id, { $set: { 'ratings.average': 4.9, 'ratings.count': 28 } });
+  await Product.findByIdAndUpdate(silkStole._id, { $set: { 'ratings.average': 5.0, 'ratings.count': 19 } });
+  await Product.findByIdAndUpdate(bluePotteryMug._id, { $set: { 'ratings.average': 4.9, 'ratings.count': 22 } });
+  await Product.findByIdAndUpdate(wildHoney._id, { $set: { 'ratings.average': 4.8, 'ratings.count': 35 } });
+  await Product.findByIdAndUpdate(matka._id, { $set: { 'ratings.average': 4.7, 'ratings.count': 18 } });
+
   log('[Seed] Seeding B2B Buyer Requirements...');
   const req1 = await BuyerRequirement.create({
     buyerId: customerUser._id,
