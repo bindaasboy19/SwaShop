@@ -49,7 +49,7 @@ const Navbar = () => {
   return (
     <>
       <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-xs">
-        {/* Top announcement / Role highlight bar */}
+        {/* Top announcement / Role highlighted bar */}
         {isSeller && (
           <div className="bg-amber-500 text-white text-xs py-1.5 px-4 font-medium flex items-center justify-between">
             <div className="max-w-7xl mx-auto w-full flex items-center justify-between">
@@ -124,9 +124,8 @@ const Navbar = () => {
             <nav className="hidden lg:flex items-center gap-1 xl:gap-2 text-sm font-medium text-slate-700">
               <Link
                 to="/explore"
-                className={`px-3 py-1.5 rounded-lg transition ${
-                  isActive('/explore') ? 'text-brand-600 bg-brand-50 font-semibold' : 'hover:text-brand-600'
-                }`}
+                className={`px-3 py-1.5 rounded-lg transition ${isActive('/explore') ? 'text-brand-600 bg-brand-50 font-semibold' : 'hover:text-brand-600'
+                  }`}
               >
                 Explore
               </Link>
@@ -139,20 +138,18 @@ const Navbar = () => {
               </Link>
               <Link
                 to="/explore?view=map"
-                className={`px-3 py-1.5 rounded-lg transition flex items-center gap-1.5 font-bold ${
-                  routerLocation.search.includes('view=map')
-                    ? 'text-emerald-700 bg-emerald-50'
-                    : 'text-slate-700 hover:text-emerald-600'
-                }`}
+                className={`px-3 py-1.5 rounded-lg transition flex items-center gap-1.5 font-bold ${routerLocation.search.includes('view=map')
+                  ? 'text-emerald-700 bg-emerald-50'
+                  : 'text-slate-700 hover:text-emerald-600'
+                  }`}
               >
                 <Navigation className="w-3.5 h-3.5 text-emerald-500" />
                 <span>Live Map</span>
               </Link>
               <Link
                 to="/b2b"
-                className={`px-3 py-1.5 rounded-lg transition flex items-center gap-1.5 ${
-                  isActive('/b2b') ? 'text-indigo-600 bg-indigo-50 font-semibold' : 'text-slate-700 hover:text-indigo-600'
-                }`}
+                className={`px-3 py-1.5 rounded-lg transition flex items-center gap-1.5 ${isActive('/b2b') ? 'text-indigo-600 bg-indigo-50 font-semibold' : 'text-slate-700 hover:text-indigo-600'
+                  }`}
               >
                 <Briefcase className="w-3.5 h-3.5 text-indigo-600" />
                 <span>B2B Bulk</span>
@@ -163,27 +160,24 @@ const Navbar = () => {
                 <>
                   <Link
                     to="/customer/saved"
-                    className={`px-3 py-1.5 rounded-lg transition flex items-center gap-1 ${
-                      isActive('/customer/saved') ? 'text-brand-600 bg-brand-50 font-semibold' : 'hover:text-brand-600'
-                    }`}
+                    className={`px-3 py-1.5 rounded-lg transition flex items-center gap-1 ${isActive('/customer/saved') ? 'text-brand-600 bg-brand-50 font-semibold' : 'hover:text-brand-600'
+                      }`}
                   >
                     <Heart className="w-3.5 h-3.5 text-rose-500" />
                     Saved
                   </Link>
                   <Link
                     to="/customer/enquiries"
-                    className={`px-3 py-1.5 rounded-lg transition flex items-center gap-1 ${
-                      isActive('/customer/enquiries') ? 'text-brand-600 bg-brand-50 font-semibold' : 'hover:text-brand-600'
-                    }`}
+                    className={`px-3 py-1.5 rounded-lg transition flex items-center gap-1 ${isActive('/customer/enquiries') ? 'text-brand-600 bg-brand-50 font-semibold' : 'hover:text-brand-600'
+                      }`}
                   >
                     <MessageSquare className="w-3.5 h-3.5 text-blue-500" />
                     Enquiries
                   </Link>
                   <Link
                     to="/chat"
-                    className={`px-3 py-1.5 rounded-lg transition flex items-center gap-1 ${
-                      isActive('/chat') ? 'text-brand-600 bg-brand-50 font-semibold' : 'hover:text-brand-600'
-                    }`}
+                    className={`px-3 py-1.5 rounded-lg transition flex items-center gap-1 ${isActive('/chat') ? 'text-brand-600 bg-brand-50 font-semibold' : 'hover:text-brand-600'
+                      }`}
                   >
                     <MessageSquare className="w-3.5 h-3.5 text-emerald-600" />
                     Chat
