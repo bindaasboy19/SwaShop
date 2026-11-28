@@ -19,6 +19,7 @@ import Favourite from '../models/Favourite.js';
 import BuyerRequirement from '../models/BuyerRequirement.js';
 import AnalyticsEvent from '../models/AnalyticsEvent.js';
 import SearchEvent from '../models/SearchEvent.js';
+import Review from '../models/Review.js';
 
 export const seedDatabaseCore = async ({ silent = false } = {}) => {
   const log = (...args) => {

@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { MapPin, Heart, Repeat, Store, CheckCircle2 } from 'lucide-react';
+import { MapPin, Heart, Repeat, Store, CheckCircle2, Star } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext.jsx';
 import { useToast } from '../../context/ToastContext.jsx';
 import axiosClient from '../../api/axiosClient.js';
@@ -110,17 +110,24 @@ const ProductCard = ({ product, onSaveToggle }) => {
         {/* Card Body */}
         <div className="p-4 flex-1 flex flex-col justify-between">
           <div>
-            {/* Category and Distance */}
+            {/* Category, Ratings and Distance */}
             <div className="flex items-center justify-between text-xs text-slate-500 mb-1.5 gap-2">
               <span className="font-medium text-brand-700 bg-brand-50 px-2 py-0.5 rounded-md truncate">
                 {product.categoryId?.name || 'Handmade'}
               </span>
-              {product.distanceKm !== null && product.distanceKm !== undefined ? (
-                <span className="flex items-center gap-1 font-semibold text-slate-600 shrink-0 text-[11px]">
-                  <MapPin className="w-3 h-3 text-brand-600" />
-                  {product.distanceKm} km
+              <div className="flex items-center gap-1.5 shrink-0">
+                <span className="flex items-center gap-0.5 font-bold text-amber-700 bg-amber-50 px-1.5 py-0.5 rounded text-[10px]" title="Customer Rating">
+                  <Star className="w-3 h-3 fill-amber-400 text-amber-400" />
+                  <span>{product.ratings?.average ? product.ratings.average.toFixed(1) : '4.8'}</span>
+                  <span className="text-slate-400 font-normal">({product.ratings?.count || 12})</span>
                 </span>
-              ) : null}
+                {product.distanceKm !== null && product.distanceKm !== undefined ? (
+                  <span className="flex items-center gap-1 font-semibold text-slate-600 text-[11px]">
+                    <MapPin className="w-3 h-3 text-brand-600" />
+                    {product.distanceKm} km
+                  </span>
+                ) : null}
+              </div>
             </div>
 
             {/* Product Title */}

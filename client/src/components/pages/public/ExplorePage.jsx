@@ -15,8 +15,11 @@ import {
   ShieldCheck,
   Briefcase,
   Navigation,
-  Compass
+  Compass,
+  Mic,
+  MicOff
 } from 'lucide-react';
+import { useLanguage } from '../../context/LanguageContext.jsx';
 import axiosClient from '../../api/axiosClient.js';
 import { useLocation } from '../../context/LocationContext.jsx';
 import ProductCard from '../../marketplace/ProductCard.jsx';
@@ -75,6 +78,58 @@ const ExplorePage = () => {
   const [zeroResultsHelp, setZeroResultsHelp] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
   const [isFilterDrawerOpen, setIsFilterDrawerOpen] = useState(false);
+  const { language } = useLanguage();
+  const [isListeningVoice, setIsListeningVoice] = useState(false);
+
+  const toggleVoiceSearch = () => {
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SpeechRecognition) {
+      alert('Speech recognition not supported in this browser. Please type.');
+      return;
+    }
+
+    if (isListeningVoice) {
+      setIsListeningVoice(false);
+      return;
+    }
+
+    const recognition = new SpeechRecognition();
+    recognition.lang = language === 'hi' ? 'hi-IN' : 'en-IN';
+    recognition.continuous = false;
+    recognition.interimResults = false;
+
+    recognition.onstart = () => {
+      setIsListeningVoice(true);
+    };
+
+    recognition.onresult = (event) => {
+      const transcript = event.results[0]?.[0]?.transcript;
+      if (transcript) {
+        setSearch(transcript);
+        setSearchParams((prev) => {
+          const next = new URLSearchParams(prev);
+          next.set('q', transcript.trim());
+          return next;
+        });
+      }
+      setIsListeningVoice(false);
+    };
+
+    recognition.onerror = () => {
+      setIsListeningVoice(false);
+    };
+
+    recognition.onend = () => {
+      setIsListeningVoice(false);
+    };
+
+    try {
+      recognition.start();
+    } catch (err) {
+      console.warn('Voice error:', err);
+      setIsListeningVoice(false);
+    }
+  };
 
   // Load Categories on mount
   useEffect(() => {
@@ -247,23 +302,38 @@ const ExplorePage = () => {
             <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
             <input
               type="text"
-              placeholder="Search products, materials (e.g. handmade bamboo basket, eco friendly corporate gift)..."
+              placeholder={language === 'hi' ? 'उत्पाद खोजें या बोलें (जैसे बनारसी साड़ी, शहद, मिट्टी का दीया)...' : 'Search products, materials (e.g. handmade bamboo basket, eco friendly corporate gift)...'}
               value={search}
               onFocus={() => setShowSuggestions(true)}
               onChange={(e) => {
                 setSearch(e.target.value);
                 setShowSuggestions(true);
               }}
-              className="w-full pl-10 pr-10 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:border-brand-500 focus:ring-2 focus:ring-brand-100 outline-none transition"
+              className="w-full pl-10 pr-20 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:border-brand-500 focus:ring-2 focus:ring-brand-100 outline-none transition"
             />
-            {search && (
+            <div className="absolute right-3 top-1/2 -translate-y-1/2 flex items-center gap-1.5">
+              {search && (
+                <button
+                  onClick={() => setSearch('')}
+                  className="text-slate-400 hover:text-slate-600 p-0.5"
+                  title="Clear search"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              )}
               <button
-                onClick={() => setSearch('')}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600"
+                type="button"
+                onClick={toggleVoiceSearch}
+                className={`p-1.5 rounded-full transition ${
+                  isListeningVoice
+                    ? 'text-rose-600 bg-rose-100 animate-pulse'
+                    : 'text-slate-400 hover:text-brand-600 hover:bg-slate-100'
+                }`}
+                title={isListeningVoice ? 'Listening... speak now' : 'Voice Search (आवाज से खोजें)'}
               >
-                <X className="w-4 h-4" />
+                {isListeningVoice ? <Mic className="w-4 h-4 text-rose-600" /> : <Mic className="w-4 h-4" />}
               </button>
-            )}
+            </div>
 
             {/* Suggestions Dropdown */}
             {showSuggestions && suggestions.length > 0 && (

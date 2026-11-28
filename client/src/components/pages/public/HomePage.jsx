@@ -12,10 +12,13 @@ import {
   Package,
   Layers,
   CheckCircle,
-  Navigation
+  Navigation,
+  Mic,
+  MicOff
 } from 'lucide-react';
 import axiosClient from '../../api/axiosClient.js';
 import { useLocation } from '../../context/LocationContext.jsx';
+import { useLanguage } from '../../context/LanguageContext.jsx';
 import ProductCard from '../../components/marketplace/ProductCard.jsx';
 import SellerCard from '../../components/marketplace/SellerCard.jsx';
 import headerBannerImg from '../../assets/website-header.png';
@@ -23,13 +26,61 @@ import LocationModal from '../../components/modals/LocationModal.jsx';
 
 const HomePage = () => {
   const { coords, locationLabel, hasLocation } = useLocation();
+  const { language } = useLanguage();
   const [searchQuery, setSearchQuery] = useState('');
+  const [isListeningVoice, setIsListeningVoice] = useState(false);
   const [categories, setCategories] = useState([]);
   const [nearbyProducts, setNearbyProducts] = useState([]);
   const [featuredSellers, setFeaturedSellers] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
   const [isLocationModalOpen, setIsLocationModalOpen] = useState(false);
   const navigate = useNavigate();
+
+  const toggleVoiceSearch = () => {
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SpeechRecognition) {
+      alert('Speech recognition is not supported in this browser. Please type.');
+      return;
+    }
+
+    if (isListeningVoice) {
+      setIsListeningVoice(false);
+      return;
+    }
+
+    const recognition = new SpeechRecognition();
+    recognition.lang = language === 'hi' ? 'hi-IN' : 'en-IN';
+    recognition.continuous = false;
+    recognition.interimResults = false;
+
+    recognition.onstart = () => {
+      setIsListeningVoice(true);
+    };
+
+    recognition.onresult = (event) => {
+      const transcript = event.results[0]?.[0]?.transcript;
+      if (transcript) {
+        setSearchQuery(transcript);
+        navigate(`/explore?search=${encodeURIComponent(transcript.trim())}`);
+      }
+      setIsListeningVoice(false);
+    };
+
+    recognition.onerror = () => {
+      setIsListeningVoice(false);
+    };
+
+    recognition.onend = () => {
+      setIsListeningVoice(false);
+    };
+
+    try {
+      recognition.start();
+    } catch (err) {
+      console.warn('Voice recognition error:', err);
+      setIsListeningVoice(false);
+    }
+  };
 
   useEffect(() => {
     const fetchHomeData = async () => {
@@ -89,33 +140,49 @@ const HomePage = () => {
           <div className="text-center max-w-3xl mx-auto space-y-4">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-50 border border-brand-200 text-brand-700 text-xs font-bold tracking-wide uppercase">
               <Sparkles className="w-3.5 h-3.5 text-brand-600" />
-              <span>Local Market Discovery & Shop Digitization</span>
+              <span>{language === 'hi' ? 'स्मार्ट बाज़ार खोज एवं स्थानीय दुकान डिजिटलीकरण' : 'FIND LOCAL. SHOP SMART.'}</span>
             </div>
 
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight">
-              What are you looking for?
+              {language === 'hi' 
+                ? 'प्रामाणिक स्थानीय शिल्प, उत्पाद एवं क्षेत्रीय कारीगर खोजें'
+                : 'Discover Authentic Local Crafts, Goods & Regional Makers'}
             </h1>
 
             <p className="text-slate-600 text-base sm:text-lg leading-relaxed">
-              Find which nearby physical shop has the product you need, connect with the maker, and get directions to visit.
+              {language === 'hi'
+                ? 'अपने पास के प्रमाणित कारीगरों, हथकरघा बुनकरों, मिट्टी के कुम्हारों और जैविक उत्पादकों से सीधे जुड़ें।'
+                : 'Connect directly with nearby verified artisans, handloom weavers, terracotta potters, and organic micro-entrepreneurs.'}
             </p>
 
             {/* Main Search & Location Bar */}
-            <div className="pt-3 max-w-2xl mx-auto">
+            <div className="pt-3 max-w-2xl mx-auto space-y-3">
               <form
                 onSubmit={handleSearchSubmit}
                 className="bg-white p-2 rounded-2xl sm:rounded-full shadow-lg border border-slate-200 flex flex-col sm:flex-row items-center gap-2"
               >
-                {/* Search input */}
-                <div className="relative flex-1 w-full pl-3 flex items-center">
+                {/* Search input with Voice Search */}
+                <div className="relative flex-1 w-full pl-3 pr-2 flex items-center">
                   <Search className="w-5 h-5 text-slate-400 shrink-0 mr-2" />
                   <input
                     type="text"
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    placeholder="Search products (e.g. bamboo basket, terracotta vase, wireless mouse, raw honey)..."
+                    placeholder={language === 'hi' ? 'उत्पाद खोजें या बोलें (जैसे बनारसी साड़ी, शहद, मिट्टी का मटका)...' : 'Search products (e.g. bamboo basket, terracotta pot, banarasi silk)...'}
                     className="w-full py-2.5 text-sm bg-transparent outline-none text-slate-800 placeholder:text-slate-400 font-medium"
                   />
+                  <button
+                    type="button"
+                    onClick={toggleVoiceSearch}
+                    className={`p-1.5 rounded-full transition shrink-0 ${
+                      isListeningVoice
+                        ? 'text-rose-600 bg-rose-100 animate-pulse'
+                        : 'text-slate-400 hover:text-brand-600 hover:bg-slate-100'
+                    }`}
+                    title={isListeningVoice ? 'Listening... speak now' : 'Voice Search (बोलकर खोजें)'}
+                  >
+                    {isListeningVoice ? <Mic className="w-4 h-4 text-rose-600" /> : <Mic className="w-4 h-4" />}
+                  </button>
                 </div>
 
                 {/* Location Chip */}
@@ -133,9 +200,31 @@ const HomePage = () => {
                   type="submit"
                   className="w-full sm:w-auto px-6 py-3 rounded-full bg-brand-600 hover:bg-brand-700 text-white text-sm font-bold shadow-md transition shrink-0"
                 >
-                  Find Product
+                  {language === 'hi' ? 'खोजें' : 'Find Product'}
                 </button>
               </form>
+
+              {/* Quick Search Chips */}
+              <div className="flex items-center justify-center gap-2 flex-wrap text-xs text-slate-500 pt-1">
+                <span className="font-semibold text-slate-400">{language === 'hi' ? 'सुझाव:' : 'Popular:'}</span>
+                {[
+                  { label: 'Bamboo Basket', query: 'bamboo basket' },
+                  { label: 'Banarasi Saree', query: 'banarasi saree' },
+                  { label: 'Terracotta Matka', query: 'terracotta' },
+                  { label: 'Raw Honey', query: 'honey' },
+                  { label: 'Blue Pottery', query: 'blue pottery' },
+                  { label: 'Dhokra Choker', query: 'dhokra' }
+                ].map((chip, idx) => (
+                  <button
+                    key={idx}
+                    type="button"
+                    onClick={() => navigate(`/explore?search=${encodeURIComponent(chip.query)}`)}
+                    className="px-2.5 py-1 rounded-full bg-white hover:bg-brand-50 hover:text-brand-700 text-slate-600 border border-slate-200 shadow-2xs transition font-medium"
+                  >
+                    {chip.label}
+                  </button>
+                ))}
+              </div>
             </div>
           </div>
         </div>

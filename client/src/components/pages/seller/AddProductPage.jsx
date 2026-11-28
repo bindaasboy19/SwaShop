@@ -536,6 +536,51 @@ const AddProductPage = () => {
         </div>
       )}
 
+      {/* PPT Slide 4: 6-Step AI Listing Pipeline Stepper */}
+      <div className="bg-white p-4 sm:p-5 rounded-3xl border border-slate-200/90 shadow-xs space-y-3">
+        <div className="flex items-center justify-between">
+          <div className="flex items-center gap-2">
+            <span className="w-2.5 h-2.5 rounded-full bg-brand-500 animate-pulse" />
+            <h3 className="text-xs font-black uppercase tracking-wider text-slate-800">
+              SwaShop 6-Step AI Listing Pipeline (Avishkaar Season 4)
+            </h3>
+          </div>
+          <span className="text-[11px] font-bold text-brand-600 bg-brand-50 px-2.5 py-0.5 rounded-full">
+            Voice-First AI Listing
+          </span>
+        </div>
+
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-2 pt-1">
+          {[
+            { step: '1', title: 'Capture Photo', desc: 'Upload or camera', done: images.length > 0 },
+            { step: '2', title: 'AI Enhances', desc: 'Auto studio clean', done: enhancedImages.length > 0 || images.length > 0 },
+            { step: '3', title: 'Speak Language', desc: 'Regional Hindi/Eng', done: Boolean(voiceTranscript) },
+            { step: '4', title: 'AI Writes Details', desc: 'Title, tags, category', done: Boolean(name && categoryId) },
+            { step: '5', title: 'AI Pricing', desc: 'Smart price range', done: Boolean(price) },
+            { step: '6', title: 'Publish Store', desc: 'Live storefront', done: completeness >= 80 }
+          ].map((item, idx) => (
+            <div
+              key={idx}
+              className={`p-2.5 rounded-2xl border transition text-center flex flex-col items-center justify-center gap-1 ${
+                item.done
+                  ? 'bg-emerald-50/80 border-emerald-300 text-emerald-900 shadow-2xs'
+                  : 'bg-slate-50 border-slate-200/80 text-slate-500'
+              }`}
+            >
+              <div
+                className={`w-6 h-6 rounded-full flex items-center justify-center text-xs font-black ${
+                  item.done ? 'bg-emerald-600 text-white' : 'bg-slate-200 text-slate-600'
+                }`}
+              >
+                {item.done ? '✓' : item.step}
+              </div>
+              <p className="font-extrabold text-[11px] leading-tight text-slate-800">{item.title}</p>
+              <p className="text-[9px] text-slate-400 font-medium">{item.desc}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
       {/* Phase 4 Voice-First Cataloging Card */}
       <div className="bg-gradient-to-r from-rose-500 via-pink-600 to-purple-600 rounded-3xl p-6 sm:p-7 text-white shadow-xl space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -605,28 +650,61 @@ const AddProductPage = () => {
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             {/* Sample clickable speech chips */}
             <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
-              <span className="text-rose-200 font-semibold mr-1">Try sample:</span>
+              <span className="text-rose-200 font-semibold mr-1">Judge / Expo Presets:</span>
               <button
                 type="button"
                 onClick={() => {
-                  const sample = "Ye blue pottery ka handmade vase hai. Isme traditional design hai. Ghar ki decoration ke liye hai aur iska price 850 rupaye hai.";
+                  const sample = "Ye Jaipur blue pottery ka handmade ceramic tea mug set hai. Traditional turquoise floral design hai. Lead-free microwave safe hai aur price 680 rupaye hai.";
                   setVoiceTranscript(sample);
                   handleProcessVoiceCatalog(sample);
                 }}
                 className="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-white border border-white/15 transition text-left text-[10px]"
               >
-                🏺 Blue Pottery Vase (₹850)
+                🏺 Blue Pottery Mug (₹680)
               </button>
               <button
                 type="button"
                 onClick={() => {
-                  const sample = "Assam authentic handmade bamboo tea tray with waterproof polish. Ideal for kitchen serving, price 650 rupees.";
+                  const sample = "Handwoven Banarasi pure katan silk saree in emerald green with gold zari kadwa booti floral jaal for bridal wedding wear, price 6499 rupees.";
                   setVoiceTranscript(sample);
                   handleProcessVoiceCatalog(sample);
                 }}
                 className="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-white border border-white/15 transition text-left text-[10px]"
               >
-                🎋 Bamboo Tray (₹650)
+                🧵 Banarasi Silk Saree (₹6,499)
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  const sample = "Raw unprocessed Himalayan wild forest multiflora honey harvested by tribal foragers, 500 gram glass jar, natural immunity booster, price 450 rupees.";
+                  setVoiceTranscript(sample);
+                  handleProcessVoiceCatalog(sample);
+                }}
+                className="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-white border border-white/15 transition text-left text-[10px]"
+              >
+                🍯 Himalayan Raw Honey (₹450)
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  const sample = "Assam authentic handmade bamboo tea tray with waterproof polish. Ideal for kitchen serving, price 350 rupees.";
+                  setVoiceTranscript(sample);
+                  handleProcessVoiceCatalog(sample);
+                }}
+                className="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-white border border-white/15 transition text-left text-[10px]"
+              >
+                🎋 Bamboo Tray (₹350)
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  const sample = "Solid carved pure brass oil diya set with engraved peacock patterns for pooja room and festivals, heavy brass base, price 799 rupees.";
+                  setVoiceTranscript(sample);
+                  handleProcessVoiceCatalog(sample);
+                }}
+                className="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-white border border-white/15 transition text-left text-[10px]"
+              >
+                🪔 Brass Peacock Diya (₹799)
               </button>
             </div>
 

@@ -16,7 +16,10 @@ import {
   PlusCircle,
   Repeat,
   Briefcase,
-  Navigation
+  Navigation,
+  Mic,
+  MicOff,
+  Globe
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext.jsx';
 import { useLocation } from '../../context/LocationContext.jsx';
@@ -30,11 +33,58 @@ const Navbar = () => {
   const { locationLabel } = useLocation();
   const { language, setLanguage, t } = useLanguage();
   const [searchQuery, setSearchQuery] = useState('');
+  const [isListeningVoice, setIsListeningVoice] = useState(false);
   const [isLocationModalOpen, setIsLocationModalOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isUserMenuOpen, setIsUserMenuOpen] = useState(false);
   const navigate = useNavigate();
   const routerLocation = useRouterLocation();
+
+  const handleVoiceSearch = () => {
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SpeechRecognition) {
+      alert('Speech recognition is not supported in this browser. Please type your search.');
+      return;
+    }
+
+    if (isListeningVoice) {
+      setIsListeningVoice(false);
+      return;
+    }
+
+    const recognition = new SpeechRecognition();
+    recognition.lang = language === 'hi' ? 'hi-IN' : 'en-IN';
+    recognition.continuous = false;
+    recognition.interimResults = false;
+
+    recognition.onstart = () => {
+      setIsListeningVoice(true);
+    };
+
+    recognition.onresult = (event) => {
+      const transcript = event.results[0]?.[0]?.transcript;
+      if (transcript) {
+        setSearchQuery(transcript);
+        navigate(`/explore?search=${encodeURIComponent(transcript.trim())}`);
+      }
+      setIsListeningVoice(false);
+    };
+
+    recognition.onerror = () => {
+      setIsListeningVoice(false);
+    };
+
+    recognition.onend = () => {
+      setIsListeningVoice(false);
+    };
+
+    try {
+      recognition.start();
+    } catch (err) {
+      console.warn('Voice search error:', err);
+      setIsListeningVoice(false);
+    }
+  };
 
   const handleSearchSubmit = (e) => {
     e.preventDefault();
@@ -49,6 +99,21 @@ const Navbar = () => {
   return (
     <>
       <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-xs">
+        {/* Hackathon Badge Bar */}
+        <div className="bg-slate-950 text-slate-300 text-[11px] py-1 px-4 font-semibold tracking-wide border-b border-slate-800/80">
+          <div className="max-w-7xl mx-auto w-full flex items-center justify-between">
+            <span className="flex items-center gap-1.5 text-brand-400">
+              <Sparkles className="w-3 h-3 text-amber-400" />
+              <span>Avishkaar Season 4</span>
+              <span className="text-slate-500">•</span>
+              <span className="text-slate-200 font-bold">Team CipherCore</span>
+            </span>
+            <span className="hidden sm:inline text-slate-400 text-[10px]">
+              AI-Powered Smart Market Discovery & Shop Digitization Platform
+            </span>
+          </div>
+        </div>
+
         {/* Top announcement / Role highlighted bar */}
         {isSeller && (
           <div className="bg-amber-500 text-white text-xs py-1.5 px-4 font-medium flex items-center justify-between">
@@ -111,12 +176,24 @@ const Navbar = () => {
               <div className="relative">
                 <input
                   type="text"
-                  placeholder="Search bamboo crafts, khadi, honey, clay pots..."
+                  placeholder={language === 'hi' ? 'खोजें या बोलें (जैसे मिट्टी का मटका, बनारसी साड़ी)...' : 'Search bamboo crafts, khadi, honey, clay pots...'}
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full pl-10 pr-4 py-2 text-sm bg-slate-100/80 hover:bg-slate-100 focus:bg-white rounded-full border border-slate-200 focus:border-brand-500 focus:ring-2 focus:ring-brand-100 outline-none transition"
+                  className="w-full pl-10 pr-10 py-2 text-sm bg-slate-100/80 hover:bg-slate-100 focus:bg-white rounded-full border border-slate-200 focus:border-brand-500 focus:ring-2 focus:ring-brand-100 outline-none transition"
                 />
                 <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                <button
+                  type="button"
+                  onClick={handleVoiceSearch}
+                  className={`absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded-full transition ${
+                    isListeningVoice
+                      ? 'text-rose-600 bg-rose-100 animate-pulse'
+                      : 'text-slate-400 hover:text-brand-600'
+                  }`}
+                  title={isListeningVoice ? 'Listening... Speak now' : 'Voice Search (बोलकर खोजें)'}
+                >
+                  {isListeningVoice ? <Mic className="w-4 h-4 text-rose-600" /> : <Mic className="w-4 h-4" />}
+                </button>
               </div>
             </form>
 
